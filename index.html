@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>期末听天由命</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine-dark: #1A0808;
+    --wine: #3B1010;
+    --gold: #D4AF6A;
+    --gold-dim: #9C7E47;
+    --wood: #2B1810;
+    --parchment: #F0E4C8;
+    --parchment-dim: #C9B98F;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212,175,106,0.10), transparent 55%),
+      linear-gradient(180deg, var(--wine-dark), #0F0404 80%);
+    color: var(--parchment);
+    font-family: 'Noto Serif SC', serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 28px 18px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage{
+    width: 100%;
+    max-width: 420px;
+    text-align:center;
+  }
+
+  .eyebrow{
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  h1{
+    font-family: 'Ma Shan Zheng', cursive;
+    font-weight: 400;
+    font-size: clamp(40px, 11vw, 56px);
+    color: var(--gold);
+    margin: 10px 0 4px;
+    text-shadow: 0 2px 14px rgba(212,175,106,0.25);
+  }
+
+  .subtitle{
+    font-size: 13px;
+    color: var(--parchment-dim);
+    letter-spacing: 1px;
+    margin-bottom: 38px;
+  }
+
+  .cup-wrap{
+    position: relative;
+    height: 170px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    margin-bottom: 14px;
+  }
+
+  .cup{
+    width: 88px;
+    height: 100px;
+    background: linear-gradient(180deg, #4A2A18, #2B1810 75%);
+    border: 1px solid rgba(212,175,106,0.35);
+    border-radius: 6px 6px 14px 14px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+  .cup::before{
+    content:"福";
+    position:absolute;
+    top: 14px; left:50%;
+    transform: translateX(-50%);
+    color: var(--gold-dim);
+    font-size: 18px;
+  }
+  .cup.shake{ animation: shake 0.5s ease; }
+  .cup:active{ transform: scale(0.97); }
+
+  @keyframes shake{
+    0%,100%{ transform: rotate(0deg); }
+    20%{ transform: rotate(-6deg); }
+    40%{ transform: rotate(5deg); }
+    60%{ transform: rotate(-4deg); }
+    80%{ transform: rotate(3deg); }
+  }
+
+  .stick{
+    position:absolute;
+    bottom: 92px;
+    left: 50%;
+    width: 6px;
+    height: 90px;
+    background: linear-gradient(180deg, #E8D9A8, var(--gold));
+    border-radius: 3px;
+    opacity: 0;
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+  .stick.fly{
+    animation: fly 0.9s cubic-bezier(.3,.7,.4,1) forwards;
+  }
+  @keyframes fly{
+    0%{ opacity:0; transform: translateX(-50%) translateY(0) rotate(0deg); }
+    15%{ opacity:1; }
+    55%{ transform: translateX(-50%) translateY(-70px) rotate(200deg); }
+    100%{ transform: translateX(-50%) translateY(40px) rotate(330deg); opacity: 1; }
+  }
+
+  .hint{
+    font-size: 12px;
+    color: var(--parchment-dim);
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+  }
+
+  .result{
+    border: 1px solid rgba(212,175,106,0.3);
+    background: rgba(212,175,106,0.04);
+    border-radius: 4px;
+    padding: 26px 24px;
+    min-height: 150px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .result.show{ opacity:1; transform: translateY(0); }
+
+  .tier{
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    letter-spacing: 4px;
+  }
+
+  .fortune-text{
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--parchment);
+    margin-bottom: 14px;
+  }
+
+  .tip{
+    font-size: 12px;
+    color: var(--parchment-dim);
+    border-top: 1px solid rgba(212,175,106,0.2);
+    padding-top: 12px;
+    width: 100%;
+    line-height: 1.7;
+  }
+
+  .draw-count{
+    margin-top: 18px;
+    font-size: 11px;
+    color: var(--gold-dim);
+    letter-spacing: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="eyebrow">Final Exam Divination</div>
+  <h1>听天由命</h1>
+  <div class="subtitle">期末签 · 玄学保佑,但建议双修</div>
+
+  <div class="cup-wrap">
+    <div class="stick" id="stick"></div>
+    <div class="cup" id="cup"></div>
+  </div>
+  <div class="hint">摇一摇签筒,求一支期末签</div>
+
+  <div class="result" id="result">
+    <div class="tier" id="tier"></div>
+    <div class="fortune-text" id="fortuneText"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="draw-count" id="drawCount"></div>
+</div>
+
+<script>
+  const fortunes = [
+    { tier:'上上签', text:'监考老师走过你的桌子,只是路过,什么都没看见——因为你真的都会。', tip:'玄学提示:此签效力建立在你昨晚确实复习过的前提上。' },
+    { tier:'上上签', text:'你随手翻到的那一页,正好是大题原题。', tip:'玄学提示:多翻几页,中奖率更高。' },
+    { tier:'上签', text:'考场空调很冷,但你的心很热,知识点也记得很牢。', tip:'玄学提示:建议带件外套,以及——多看一眼笔记。' },
+    { tier:'上签', text:'选择题蒙对率超常发挥,大题部分会的都写对了。', tip:'玄学提示:不会的部分,建议提前学一下,而不是全靠蒙。' },
+    { tier:'中签', text:'这门课,稳得住及格线,但离学霸还有一点缘分未到。', tip:'玄学提示:缘分可以靠这两天的复习强行续上。' },
+    { tier:'中签', text:'考试时间刚刚好,不多不少,够你纠结到交卷铃响。', tip:'玄学提示:平时多刷两套题,纠结会少一点。' },
+    { tier:'下签', text:'天机显示:这门课目前的努力程度,和分数没什么关系。', tip:'玄学提示:此签生效范围仅限今天,明天开始复习还来得及。' },
+    { tier:'下签', text:'签筒说,它也很想帮你,但它只是根竹签。', tip:'玄学提示:真正能帮你的,是书桌前那把椅子。' },
+    { tier:'下下签', text:'这一签的意思是:别求了,去翻书。', tip:'玄学提示:本签自带反向激励效果,据说看到的人复习效率+50%。' }
+  ];
+
+  const cup = document.getElementById('cup');
+  const stick = document.getElementById('stick');
+  const result = document.getElementById('result');
+  const tierEl = document.getElementById('tier');
+  const textEl = document.getElementById('fortuneText');
+  const tipEl = document.getElementById('tip');
+  const countEl = document.getElementById('drawCount');
+
+  let count = 0;
+  let busy = false;
+
+  cup.addEventListener('click', () => {
+    if (busy) return;
+    busy = true;
+
+    cup.classList.remove('shake');
+    void cup.offsetWidth;
+    cup.classList.add('shake');
+
+    stick.classList.remove('fly');
+    void stick.offsetWidth;
+
+    result.classList.remove('show');
+
+    setTimeout(() => {
+      stick.classList.add('fly');
+    }, 200);
+
+    setTimeout(() => {
+      const f = fortunes[Math.floor(Math.random() * fortunes.length)];
+      tierEl.textContent = f.tier;
+      textEl.textContent = f.text;
+      tipEl.textContent = f.tip;
+      result.classList.add('show');
+      count++;
+      countEl.textContent = `本场已求签 ${count} 次 · 求签不顶用,复习才顶用`;
+      busy = false;
+    }, 900);
+  });
+</script>
+
+</body>
+</html>
